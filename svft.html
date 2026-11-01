@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kichkina kviz</title>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Caveat+Brush&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#fff1ee; --bg2:#ffd6d8; --ink:#4a2a35; --soft:#7a5560;
+  --a1:#d6366f; --a2:#b5124f; --script:#c93a6e; --card:rgba(255,255,255,.55); --paper:#fff; --tk:#b5124f;
+  box-sizing:border-box;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg1:#2b1620;--bg2:#3d1b2a;--ink:#ffe6ea;--soft:#d9a9b5;--script:#ff8fb0;--card:rgba(255,255,255,.08);--paper:#4a2634;--tk:#ff8fb0}
+}
+*,*::before,*::after{box-sizing:inherit}
+body{min-height:100vh;min-height:100dvh;margin:0;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  font-family:Comfortaa,"Trebuchet MS",system-ui,sans-serif;color:var(--ink);
+  display:flex;align-items:center;justify-content:center;overflow-x:hidden;
+}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(160deg,var(--bg1),var(--bg2))}
+main{width:100%;max-width:420px;padding:24px 20px;text-align:center;position:relative}
+.screen{display:none;flex-direction:column;align-items:center;gap:16px}
+.screen.on{display:flex}
+.to{font-family:"Caveat Brush","Comic Sans MS",cursive;font-size:24px;color:var(--script);margin:0;transform:rotate(-3deg)}
+h1{font-size:clamp(24px,7.6vw,30px);line-height:1.2;margin:0;font-weight:700}
+h2{font-size:clamp(20px,6vw,23px);line-height:1.3;margin:0;font-weight:700}
+p{margin:0;color:var(--soft);line-height:1.6;font-size:15px;max-width:34ch}
+.btn{
+  font:700 17px Comfortaa,system-ui,sans-serif;color:#fff;border:0;cursor:pointer;
+  background:linear-gradient(135deg,var(--a1),var(--a2));
+  padding:17px 28px;border-radius:18px;width:100%;
+  box-shadow:0 12px 24px -8px rgba(181,18,79,.55);
+  transition:transform .15s ease,box-shadow .15s ease;touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;
+}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.btn.alt{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 2px rgba(181,18,79,.25)}
+.opts{display:flex;flex-direction:column;gap:12px;width:100%;position:relative}
+.opts .btn{position:relative}
+.dodger{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.opts .btn.dodger{width:68%;align-self:center;padding-inline:14px}
+.opts .btn:not(.dodger){z-index:2}
+.wiggle{animation:wig .4s}
+@keyframes wig{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+.secret{background:var(--card);border-radius:22px;padding:22px;font-size:17px;line-height:1.7;color:var(--ink);max-width:none;box-shadow:0 14px 30px -14px rgba(181,18,79,.5)}
+.bar{position:fixed;left:0;bottom:0;height:4px;width:0;background:linear-gradient(90deg,var(--a1),#8a4dff);transition:width .4s ease}
+.heart{position:fixed;pointer-events:none;font-size:22px;animation:fly 1.6s ease-out forwards}
+@keyframes fly{to{transform:translateY(-70vh) rotate(25deg);opacity:0}}
+main{z-index:1}
+.tkwrap{width:100%;filter:drop-shadow(0 14px 16px rgba(181,18,79,.22))}
+.ticket{--y:73px;background:var(--paper);border-radius:24px;text-align:left;
+  -webkit-mask:radial-gradient(circle 12px at 0 var(--y),#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 12px at 100% var(--y),#0000 97%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 12px at 0 var(--y),#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 12px at 100% var(--y),#0000 97%,#000) right/51% 100% no-repeat}
+.th{height:74px;display:flex;align-items:center;gap:12px;padding:0 22px;border-bottom:2px dashed rgba(181,18,79,.35)}
+.clap{font-size:30px;line-height:1}
+.th b{display:block;font-size:19px;color:var(--tk)}
+.th small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);font-weight:700;margin-top:2px}
+.ticket dl{margin:0;padding:8px 22px 12px}
+.ticket dl div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:12px 0}
+.ticket dt{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);font-weight:700}
+.ticket dd{margin:0;font-size:16px;font-weight:700;text-align:right;color:var(--ink)}
+.note{font-family:"Caveat Brush","Comic Sans MS",cursive;font-size:21px;color:var(--soft);max-width:26ch}
+.thanks{font-family:"Caveat Brush","Comic Sans MS",cursive;font-size:30px;color:var(--script);transform:rotate(-2deg)}
+.from{font-size:13px}
+.link{background:none;border:0;font:700 14px Comfortaa,system-ui,sans-serif;color:var(--soft);text-decoration:underline;cursor:pointer;padding:8px}
+.link:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:#2b1620;color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;z-index:5;width:max-content;max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.float{position:fixed;bottom:-40px;pointer-events:none;opacity:.7;animation:rise linear infinite;z-index:0}
+@keyframes rise{to{transform:translateY(-115vh) rotate(30deg)}}
+.pop{position:fixed;z-index:9;pointer-events:none;font-size:16px;animation:pop .75s ease-out forwards}
+@keyframes pop{from{transform:translate(-50%,-50%) scale(.3);opacity:1}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.dodger,.bar,.toast{transition:none}.wiggle,.float{animation:none}.float,.heart,.pop{display:none}}
+</style>
+</head>
+<body>
+<main id="app">
+  <section class="screen on" id="s-start">
+    <p class="to" id="to"></p>
+    <h1>Kichkina kviz —<br>katta sir bilan</h1>
+    <p>Bir nechta savolga javob ber, lekin ehtiyot bo’l — ba’zi tugmalar injiq 😏</p>
+    <button class="btn" id="go">Boshladik ✨</button>
+  </section>
+ 
+  <section class="screen" id="s-q">
+    <p class="to" id="qnum"></p>
+    <h2 id="qtext"></h2>
+    <p id="qhint"></p>
+    <div class="opts" id="opts"></div>
+  </section>
+ 
+  <section class="screen" id="s-end">
+    <p class="to">to’g’ri tanlading 💘</p>
+    <h2>Bu — uchrashuv!</h2>
+    <div class="tkwrap"><div class="ticket">
+      <div class="th"><span class="clap">🎬</span><div><b id="t-cinema"></b><small>Ikki kishilik</small></div></div>
+      <dl>
+        <div><dt>Seans</dt><dd id="t-movie"></dd></div>
+        <div><dt>Qachon</dt><dd id="t-date"></dd></div>
+        <div><dt>Vaqt</dt><dd id="t-time"></dd></div>
+        <div><dt>Joy</dt><dd id="t-place"></dd></div>
+      </dl>
+    </div></div>
+    <p class="note">Chiroyli bo’lib tayyorlan, qolganini o’zim hal qilaman 💖</p>
+    <p class="thanks">Rahmat, kutib qolaman 💌</p>
+    <p class="from" id="t-from"></p>
+    <button class="link" id="again">yana bir bor o’tish</button>
+  </section>
+</main>
+<div class="bar" id="bar"></div>
+<div class="toast" id="toast"></div>
+ 
+<script>
+// ====== SHU YERNI O‘ZGARTIRING ======
+const NAME = "Rayyona";
+const FROM = "Z";
+const TICKET = {
+  cinema:"Uchrashuv", movie:"Aylanish",
+  date:"Juma, 4-dekabr", time:"8:00 dan 23:00 gacha", place:"Yunusobod 📍"
+};
+// ====================================
+ 
+const QUESTIONS = [
+  { t:"Bugun kayfiyating qanday?", h:"“Yomon”ni ushlab ko’r 😏",
+    o:[{x:"Zo’r 😄"},{x:"Yomon 😞",dodge:true,never:true,msg:"Yomon kayfiyatga ruxsat yo’q 😤"}] },
+  { t:"Bo’sh vaqting bormi?", h:"Faqat birinchi tugma to’g’ri 😉",
+    o:[{x:"Ha, albatta bor 💘"},{x:"Band bo’lishim mumkin 😴",bad:true},{x:"Hmm, bilmadim 🤔",bad:true}] },
+  { t:"Qayerda ko’rishamiz?", h:"Faqat bittasini bosa olasan 😉",
+    o:[{x:"Yunusobodda 📍"},{x:"Ko’rishmayman 🙅‍♀️",dodge:true,never:true,msg:"Qochib qutulolmaysan 😤"},{x:"Borgim kelmayapti 😒",dodge:true,never:true,msg:"Borishing kerak, kutaman 🥺"}] },
+  { t:"4-dekabr oqshomini men bilan o’tkazasanmi?", h:"Oxirgi savol 🥹",
+    o:[{x:"Ha, albatta 💖"},{x:"Yo’q",dodge:true,never:true,msg:"“Yo’q” degan javob yo’q 😏"}] }
+];
+ 
+const $ = id => document.getElementById(id);
+let qi = 0;
+ 
+function show(id){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on", s.id===id));
+}
+function progress(){ $("bar").style.width = (qi/QUESTIONS.length*100)+"%"; }
+ 
+function hearts(n=14){
+  for(let i=0;i<n;i++){
+    const h=document.createElement("span");
+    h.className="heart"; h.textContent=["💖","💗","💕","✨"][i%4];
+    h.style.left=Math.random()*90+"vw"; h.style.bottom="-10px";
+    h.style.animationDelay=(Math.random()*.6)+"s";
+    document.body.appendChild(h); setTimeout(()=>h.remove(),2400);
+  }
+}
+ 
+function next(){ qi++; progress(); qi<QUESTIONS.length ? render() : finish(); }
+ 
+function render(){
+  const q = QUESTIONS[qi];
+  $("qnum").textContent = `savol ${qi+1} / ${QUESTIONS.length}`;
+  $("qtext").textContent = q.t;
+  $("qhint").textContent = q.h;
+  const box = $("opts"); box.innerHTML = "";
+  q.o.forEach((o,i)=>{
+    const b = document.createElement("button");
+    b.className = "btn" + (i>0 && (o.dodge||o.bad) ? " alt dodger" : "");
+    b.textContent = o.x;
+    if(o.bad) makeBad(b);
+    else if(o.dodge) makeDodger(b, o);
+    else if(o.sure) makeSure(b);
+    else b.onclick = next;
+    box.appendChild(b);
+  });
+  show("s-q");
+}
+ 
+// Qochuvchi tugma: 5 marta qochadi, keyin taslim bo‘ladi
+function makeDodger(b, o){
+  let tries = 0; const st = {x:0,y:0};
+  const run = e=>{
+    if(!o.never && tries>=5) return;
+    e.preventDefault(); tries++;
+    moveBtn(b, st, true);
+    if(!o.never && tries===5) b.textContent = "Bo’ldi, yutqazdim 😅";
+    if(o.never && tries%3===0) toast(o.msg||"Yo’q, bu emas 😏");
+  };
+  b.addEventListener("pointerenter", e=>{ if(e.pointerType!=="touch") run(e); });
+  b.addEventListener("touchstart", run, {passive:false});
+  b.addEventListener("click", ()=>{ if(!o.never && tries>=5) next(); else run(new Event("x")); });
+}
+ 
+// Ikki marta bosish kerak bo‘lgan tugma
+function makeSure(b){
+  const orig = b.textContent; let armed = false;
+  b.onclick = ()=>{
+    if(!armed){
+      armed = true; b.textContent = "Ishonching komilmi? 🙈";
+      b.classList.remove("wiggle"); void b.offsetWidth; b.classList.add("wiggle");
+      setTimeout(()=>{ armed=false; b.textContent=orig; }, 2500);
+    } else next();
+  };
+}
+ 
+// Tugmani ekran ichida tasodifiy joyga suradi (telefonda ham chetga chiqib ketmaydi)
+function moveBtn(b, st, vertical){
+  const r = b.getBoundingClientRect(), bl = r.left - st.x, bt = r.top - st.y, m = 10;
+  const rnd = (a,c)=> c<a ? 0 : a + Math.random()*(c-a);
+  st.x = rnd(m-bl, innerWidth-m-r.width-bl);
+  st.y = vertical ? rnd(Math.max(m-bt,-120), Math.min(innerHeight-m-r.height-bt,140)) : 0;
+  b.style.transform = `translate(${st.x}px,${st.y}px) rotate(${st.x/18}deg)`;
+}
+ 
+let tt;
+function toast(m){
+  const t=$("toast"); t.textContent=m; t.classList.add("on");
+  clearTimeout(tt); tt=setTimeout(()=>t.classList.remove("on"),1800);
+}
+ 
+// Noto‘g‘ri javob: yon tomonga siljiydi, bosilsa xabar chiqadi
+function makeBad(b){
+  const msgs=["Yo’q endi 😏","Bunaqasi ketmaydi 🙅‍♀️","Qayta o’ylab ko’r 💭"];
+  let n=0; const st={x:0,y:0};
+  b.addEventListener("pointerenter",e=>{ if(e.pointerType!=="touch") moveBtn(b,st,false); });
+  b.addEventListener("click",()=>{
+    moveBtn(b,st,false);
+    toast(msgs[n++%msgs.length]);
+    b.classList.remove("wiggle"); void b.offsetWidth; b.classList.add("wiggle");
+  });
+}
+ 
+function finish(){
+  $("t-cinema").textContent = TICKET.cinema;
+  $("t-movie").textContent = TICKET.movie;
+  $("t-date").textContent = TICKET.date;
+  $("t-time").textContent = TICKET.time;
+  $("t-place").textContent = TICKET.place;
+  $("t-from").textContent = `Seni taklif qilyapti — sevgiling ${FROM}`;
+  show("s-end"); hearts(); setTimeout(()=>hearts(10),700);
+}
+ 
+// Orqa fonda suzib yuruvchi yuraklar va gullar
+for(let i=0;i<8;i++){
+  const f=document.createElement("span");
+  f.className="float"; f.textContent=["❤️","🌸","💗","🌷"][i%4];
+  f.style.left=(8+i*12)+"vw"; f.style.fontSize=(16+Math.random()*14)+"px";
+  f.style.animationDuration=(9+Math.random()*7)+"s"; f.style.animationDelay=(-Math.random()*12)+"s";
+  document.body.appendChild(f);
+}
+ 
+// Har bir tugma bosilganda yurakchalar sachraydi
+function burst(x,y){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  for(let i=0;i<7;i++){
+    const h=document.createElement("span");
+    const a=Math.PI*2*i/7+Math.random()*.6, d=34+Math.random()*30;
+    h.className="pop"; h.textContent=["💖","💗","💕","❤️"][i%4];
+    h.style.left=x+"px"; h.style.top=y+"px";
+    h.style.setProperty("--dx",Math.cos(a)*d+"px");
+    h.style.setProperty("--dy",(Math.sin(a)*d-24)+"px");
+    document.body.appendChild(h); setTimeout(()=>h.remove(),800);
+  }
+}
+document.addEventListener("pointerdown",e=>{ if(e.target.closest("button")) burst(e.clientX,e.clientY); });
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");
+  if(b && e.detail===0){ const r=b.getBoundingClientRect(); burst(r.left+r.width/2,r.top+r.height/2); }
+});
+ 
+$("to").textContent = `sen uchun, ${NAME} 💌`;
+$("go").onclick = ()=>{ qi=0; progress(); render(); };
+$("again").onclick = ()=>{ qi=0; progress(); show("s-start"); };
+</script>
+</body>
+</html>
+ 
